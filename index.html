@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Достависта с 14 лет — Реферальный код 7TFNENS | @Feexees</title>
+  <meta name="description" content="Telegram Mini App для подключения к Достависте с 14 лет: официальная самозанятость, список городов, пошаговая верификация и реферальный код 7TFNENS с поддержкой @Feexees." />
+
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.__onTgSdkLoad && window.__onTgSdkLoad()"></script>
+</head>
+<body data-palette="professional">
+  <div class="sheet-canvas">
+    <!-- Row 1: Top margin & spreadsheet metadata bar -->
+    <header class="meta-bar" aria-label="Служебная строка таблицы">
+      <div class="meta-left">
+        <span class="cell-ref" id="sheetCellRef">B2:D18</span>
+        <span class="meta-sep">•</span>
+        <span class="meta-label">DOSTAVISTA • ПАРТНЁРКА 14+</span>
+      </div>
+      <div class="meta-right">
+        <span class="tg-user-chip" id="tgUserChip" hidden></span>
+        <label class="palette-picker" title="Палитра дизайн-системы">
+          <span class="sr-only">Выбор палитры</span>
+          <select id="paletteSelect" aria-label="Палитра оформления">
+            <option value="professional">01 Professional</option>
+            <option value="warm">02 Warm</option>
+            <option value="muji">05 Muji</option>
+            <option value="bottega">09 Bottega</option>
+            <option value="bloomberg">11 Bloomberg</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <!-- Row 2: Title block (B2 — left-aligned, no fill) -->
+    <section class="title-block">
+      <p class="eyebrow-row">
+        <span class="status-pill status-positive">Официально с 14 лет</span>
+        <span class="status-pill status-neutral">Авто-налог НПД</span>
+        <span class="status-pill status-neutral">Наставник @Feexees</span>
+      </p>
+      <h1 class="doc-title" id="docTitle">Работа курьером в Достависте с 14 лет</h1>
+      <p class="doc-subtitle">
+        Забирай проверенный старт: официальная самозанятость, список городов и пошаговая верификация.
+        Введи мой реферальный код — поделюсь частью бонуса с рефералки и подскажу, как быстрее ловить выгодные заказы.
+      </p>
+    </section>
+
+    <!-- KPI Strip (font-kpi + font-kpi-label) -->
+    <section class="kpi-strip" aria-label="Ключевые показатели">
+      <div class="kpi-cell kpi-even">
+        <div class="kpi-value">14+</div>
+        <div class="kpi-label">Возраст старта (пешком)</div>
+      </div>
+      <div class="kpi-cell kpi-odd">
+        <div class="kpi-value">4% / 6%</div>
+        <div class="kpi-label">Налог НПД автоматически</div>
+      </div>
+      <div class="kpi-cell kpi-even">
+        <div class="kpi-value kpi-code" id="kpiRefCode">7TFNENS</div>
+        <div class="kpi-label">Код + доля и советы</div>
+      </div>
+    </section>
+
+    <!-- Sheet Tabs Navigation -->
+    <nav class="sheet-tabs" role="tablist" aria-label="Листы приложения">
+      <button type="button" class="sheet-tab is-active" role="tab" aria-selected="true" data-tab="overview">
+        1. Старт
+      </button>
+      <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="cities">
+        2. Города
+      </button>
+      <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="guide">
+        3. Гайд 14+
+      </button>
+      <button type="button" class="sheet-tab" role="tab" aria-selected="false" data-tab="download">
+        4. Скачать
+      </button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & CODE -->
+    <main class="sheets-container">
+      <section class="sheet-panel is-active" id="tab-overview" role="tabpanel">
+        <!-- Totals-style Referral Code Banner (SECONDARY fill + top border) -->
+        <div class="ref-summary-band" id="refHeroBox">
+          <div class="ref-summary-head">
+            <div>
+              <div class="section-kicker">ГЛАВНОЕ УСЛОВИЕ ПАРТНЁРКИ</div>
+              <h2 class="section-title-inline">Твой реферальный код при регистрации</h2>
+            </div>
+            <span class="status-pill status-positive">Активен</span>
+          </div>
+
+          <div class="ref-code-row">
+            <div class="ref-code-display" id="refCodeMain">7TFNENS</div>
+            <button type="button" class="btn-primary copy-trigger" data-copy-ref>
+              Скопировать код
+            </button>
+          </div>
+
+          <div class="copy-feedback" id="copyStatusOverview" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table compact-table" aria-label="Преимущества кода">
+              <thead>
+                <tr>
+                  <th class="col-param col-text">Что даёт код</th>
+                  <th class="col-text">Как это работает</th>
+                  <th class="col-status">Итог</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-label">Доля с рефералки</td>
+                  <td>После регистрации по коду и первых заказов делюсь с тобой частью своей реферальной выплаты.</td>
+                  <td class="col-status"><span class="status-pill status-positive">Доля тебе</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Советы по заказам</td>
+                  <td>Напиши <a href="https://t.me/Feexees" class="inline-link js-tg-link">@Feexees</a> — подскажу, какие заказы пропускать, как не сидеть на минималках и собирать цепочки.</td>
+                  <td class="col-status"><span class="status-pill status-positive">Бесплатно</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Core Terms Table -->
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Условия работы курьером</h2>
+            <span class="section-caption">Сводная таблица</span>
+          </div>
+          <div class="table-wrap">
+            <table class="xlsx-table" aria-label="Основные условия работы в Достависте">
+              <thead>
+                <tr>
+                  <th class="col-param">Параметр</th>
+                  <th class="col-text">Детали и требования</th>
+                  <th class="col-status">Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-label">Возраст</td>
+                  <td>Пешком и на общественном транспорте — <strong>с 14 лет</strong>. На авто и грузовике — <strong>с 18 лет</strong>.</td>
+                  <td class="col-status"><span class="status-pill status-positive">С 14 лет</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Налоги и статус</td>
+                  <td>Официально через самозанятость («Мой налог» РФ, с 14 лет). Налог 4% (физлица) / 6% (юрлица) считается автоматически.</td>
+                  <td class="col-status"><span class="status-pill status-positive">Авто-налог</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Согласие родителей</td>
+                  <td>Для курьеров <strong>14–17 лет</strong> обязательно письменное согласие родителя по шаблону и фото паспорта родителя.</td>
+                  <td class="col-status"><span class="status-pill status-warning">14–17 лет</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Форма и сумка</td>
+                  <td>Униформа и терморюкзак не требуются — выходишь в своей обычной одежде без залогов и покупок.</td>
+                  <td class="col-status"><span class="status-pill status-positive">0 ₽ старт</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Доступ к заказам</td>
+                  <td>Со статусом самозанятого открываются безналичные заказы от магазинов и компаний (они стабильнее и дороже наличных).</td>
+                  <td class="col-status"><span class="status-pill status-positive">Больше чек</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">График и ТК РФ</td>
+                  <td>Свободный выход на линию. До 18 лет — только в свободное от учёбы время, без ночных смен и тяжёлых посылок.</td>
+                  <td class="col-status"><span class="status-pill status-neutral">Свободный</span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td>Следующий шаг</td>
+                  <td>Проверь свой город и посчитай реальный доход за смену</td>
+                  <td class="col-status">
+                    <button type="button" class="btn-inline js-goto-tab" data-target="cities">К городам →</button>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Step Actions -->
+        <div class="sheet-section">
+          <div class="action-row-grid">
+            <button type="button" class="btn-secondary js-goto-tab" data-target="guide">
+              Пошаговый гайд (7 шагов)
+            </button>
+            <button type="button" class="btn-primary js-goto-tab" data-target="download">
+              Скачать приложение и написать @Feexees
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CITIES & CALCULATOR -->
+      <section class="sheet-panel" id="tab-cities" role="tabpanel" hidden>
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Доступные города (11 регионов)</h2>
+            <span class="section-caption">Выбери свой город</span>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="citySearch"
+              class="xlsx-input"
+              placeholder="Поиск города (например, Новосибирск)..."
+              aria-label="Поиск города"
+            />
+            <div class="filter-pills" role="group" aria-label="Фильтр формата работы">
+              <button type="button" class="filter-pill is-active" data-city-filter="all">Все (11)</button>
+              <button type="button" class="filter-pill" data-city-filter="foot">С 14 лет (пеший)</button>
+              <button type="button" class="filter-pill" data-city-filter="auto">С 18+ (авто/груз)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table" id="citiesTable" aria-label="Список доступных городов">
+              <thead>
+                <tr>
+                  <th class="col-text">Город / регион</th>
+                  <th class="col-text">Доступный формат</th>
+                  <th class="col-status">Возраст</th>
+                </tr>
+              </thead>
+              <tbody id="citiesTableBody">
+                <!-- Populated by app.js -->
+              </tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td colspan="2">Выбранный город для сообщения наставнику</td>
+                  <td class="col-num" id="selectedCityCell">Новосибирск</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Нажми на строку любого города, чтобы выбрать его — он автоматически подставится в готовое сообщение для @Feexees.
+          </p>
+        </div>
+
+        <!-- Shift Income Calculator (Finance / Numeric Alignment) -->
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Калькулятор смены</h2>
+            <span class="section-caption">Честный расчёт</span>
+          </div>
+
+          <div class="calc-controls">
+            <div class="calc-group">
+              <span class="calc-label">Возраст</span>
+              <div class="segmented-group" id="calcAgeGroup">
+                <button type="button" class="seg-btn is-active" data-age="14">14–17 лет</button>
+                <button type="button" class="seg-btn" data-age="18">18+ лет</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">Транспорт</span>
+              <div class="segmented-group" id="calcModeGroup">
+                <button type="button" class="seg-btn is-active" data-mode="foot">Пеший</button>
+                <button type="button" class="seg-btn" data-mode="auto">Авто / Груз</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">Стратегия отбора заказов</span>
+              <div class="segmented-group" id="calcRateGroup">
+                <button type="button" class="seg-btn" data-rate="110">Минималки (~110 ₽)</button>
+                <button type="button" class="seg-btn is-active" data-rate="240">Отбор (~240 ₽)</button>
+                <button type="button" class="seg-btn" data-rate="420">Цепочки / Пик (~420 ₽)</button>
+              </div>
+            </div>
+
+            <div class="calc-group calc-range-wrap">
+              <div class="range-head">
+                <span class="calc-label">Заказов за смену</span>
+                <strong class="range-val" id="ordersCountLabel">7 заказов</strong>
+              </div>
+              <input
+                type="range"
+                id="ordersSlider"
+                min="3"
+                max="15"
+                step="1"
+                value="7"
+                aria-label="Количество заказов за смену"
+              />
+            </div>
+          </div>
+
+          <div class="calc-notice" id="calcNotice" hidden></div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table finance-table" aria-label="Расчёт дохода за смену">
+              <thead>
+                <tr>
+                  <th class="col-text">Статья расчёта</th>
+                  <th class="col-text">Пояснение</th>
+                  <th class="col-num">Сумма</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-label">Заказов за выход</td>
+                  <td id="calcOrdersDesc">Умеренная смена (4–5 часов)</td>
+                  <td class="col-num" id="calcOrdersVal">7 шт.</td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Средняя ставка заказа</td>
+                  <td id="calcRateDesc">Умный отбор без дешёвых дальних точек</td>
+                  <td class="col-num" id="calcRateVal">240 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Грязная выручка за смену</td>
+                  <td>До вычета налога НПД</td>
+                  <td class="col-num" id="calcGrossVal">1 680 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Авто-налог НПД (~5% средн.)</td>
+                  <td>4% физлица / 6% юрлица в «Мой налог»</td>
+                  <td class="col-num val-negative" id="calcTaxVal">-84 ₽</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td>Чистыми на руки за смену</td>
+                  <td>Без учёта реферального бонуса</td>
+                  <td class="col-num val-primary" id="calcNetVal">1 596 ₽</td>
+                </tr>
+                <tr class="sub-total-row">
+                  <td class="cell-label">Ориентир за 12 смен в месяц</td>
+                  <td>График 3 раза в неделю (после учёбы / в выходные)</td>
+                  <td class="col-num val-positive" id="calcMonthVal">19 152 ₽</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="table-footnote">
+            Почему важен отбор: минимальный заказ без опыта может давать около 97–110 ₽, но с советами по слотам и цепочкам средний чек выше.
+            На плотных авто-сменах у взрослых курьеров ориентир сервиса доходит до 7 000 ₽/день, а пешком в 14–17 лет важнее стабильный чистый час без перегруза.
+          </p>
+        </div>
+
+        <div class="sheet-section">
+          <div class="action-row-grid">
+            <button type="button" class="btn-secondary js-goto-tab" data-target="overview">← К условиям</button>
+            <button type="button" class="btn-primary js-goto-tab" data-target="guide">Далее: гайд 14+ →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GUIDE 14+ -->
+      <section class="sheet-panel" id="tab-guide" role="tabpanel" hidden>
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Пошаговая регистрация и верификация</h2>
+            <span class="section-caption" id="guideProgressLabel">0 / 7 шагов</span>
+          </div>
+
+          <!-- Data Bar (§8.4) -->
+          <div class="databar-wrap" aria-label="Прогресс выполнения шагов">
+            <div class="databar-track">
+              <div class="databar-fill" id="guideProgressBar" style="width: 0%;"></div>
+            </div>
+            <button type="button" class="btn-text-reset" id="resetGuideBtn">Сбросить</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table guide-table" aria-label="Чеклист регистрации курьера">
+              <thead>
+                <tr>
+                  <th class="col-check">Шаг</th>
+                  <th class="col-text">Что нужно сделать и куда нажать</th>
+                  <th class="col-status">Готово</th>
+                </tr>
+              </thead>
+              <tbody id="guideStepsBody">
+                <!-- Populated by app.js -->
+              </tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td>Итог</td>
+                  <td>Отмечайте шаги по мере прохождения — прогресс сохраняется автоматически</td>
+                  <td class="col-num" id="guideFooterPercent">0%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Teen 14-17 Specific Rules Table -->
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Важные нюансы для 14–17 лет</h2>
+            <span class="section-caption">Правила и защита</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table" aria-label="Правила безопасности для несовершеннолетних">
+              <thead>
+                <tr>
+                  <th class="col-param col-text">Тема</th>
+                  <th class="col-text">Как сделать правильно</th>
+                  <th class="col-status">Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-label">Согласие родителей</td>
+                  <td>Скачай шаблон согласия в приложении или чате поддержки Достависты. Родитель подписывает от руки, прикладывается фото паспорта родителя и твоего паспорта / свидетельства.</td>
+                  <td class="col-status"><span class="status-pill status-warning">Обязательно</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">НПД («Мой налог»)</td>
+                  <td>По закону РФ самозанятость доступна с 14 лет при наличии паспорта РФ. Регистрация идёт через «Мой налог» по паспорту, привязка — в профиле курьера.</td>
+                  <td class="col-status"><span class="status-pill status-positive">С 14 лет</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Выкуп и наличные</td>
+                  <td>Не бери на старте сомнительные заказы с крупной предоплатой/выкупом за свои деньги и наличкой — работай по безналичным заказам от проверенных клиентов.</td>
+                  <td class="col-status"><span class="status-pill status-negative">Осторожно</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-label">Момент ввода кода</td>
+                  <td>Код <strong class="mono">7TFNENS</strong> вводи сразу при регистрации или до первых заказов в разделе «Бонусы / Промокод», иначе бонус не привяжется.</td>
+                  <td class="col-status"><span class="status-pill status-negative">Не пропусти</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="action-row-grid">
+            <button type="button" class="btn-secondary js-goto-tab" data-target="cities">← Города и доход</button>
+            <button type="button" class="btn-primary js-goto-tab" data-target="download">Далее: скачать и забрать код →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: DOWNLOAD & CONTACT -->
+      <section class="sheet-panel" id="tab-download" role="tabpanel" hidden>
+        <div class="sheet-section">
+          <div class="section-header-row">
+            <h2 class="section-title">1. Скачай «Dostavista — курьер»</h2>
+            <span class="section-caption">Официальные магазины</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="xlsx-table" aria-label="Ссылки на скачивание приложения">
+              <thead>
+                <tr>
+                  <th class="col-text">Площадка</th>
+                  <th class="col-text">Платформа</th>
+                  <th class="col-status">Ссылка</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-label">Google Play</td>
+                  <td>Android (основной магазин)</td>
+                  <td class="col-status">
+                    <a
+                      href="https://play.google.com/store/apps/details?id=ru.dostavista.courier"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-inline js-ext-link"
+                    >
+                      Скачать ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-label">App Store</td>
+                  <td>iPhone / iOS</td>
+                  <td class="col-status">
+                    <a
+                      href="https://apps.apple.com/ru/app/dostavista-%D0%BA%D1%83%D1%80%D1%8C%D0%B5%D1%80/id1143281023"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-inline js-ext-link"
+                    >
+                      Скачать ↗
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="cell-label">RuStore</td>
+                  <td>Android (российский магазин)</td>
+                  <td class="col-status">
+                    <a
+                      href="https://www.rustore.ru/catalog/app/ru.dostavista.courier"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-inline js-ext-link"
+                    >
+                      Скачать ↗
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Final Code + Personalized DM Box -->
+        <div class="ref-summary-band">
+          <div class="ref-summary-head">
+            <div>
+              <div class="section-kicker">ШАГ 2 • АКТИВАЦИЯ КОДА</div>
+              <h2 class="section-title-inline">Введи код и напиши наставнику</h2>
+            </div>
+            <span class="status-pill status-positive">@Feexees</span>
+          </div>
+
+          <div class="ref-code-row">
+            <div class="ref-code-display" id="refCodeFinal">7TFNENS</div>
+            <button type="button" class="btn-primary copy-trigger" data-copy-ref>
+              Скопировать
+            </button>
+          </div>
+
+          <div class="copy-feedback" id="copyStatusFinal" aria-live="polite"></div>
+
+          <div class="dm-draft-box">
+            <div class="dm-draft-label">Готовый шаблон сообщения для Telegram:</div>
+            <div class="dm-draft-text" id="dmDraftPreview"></div>
+            <div class="action-row-grid">
+              <button type="button" class="btn-secondary" id="copyDmBtn">
+                Скопировать текст
+              </button>
+              <a
+                href="https://t.me/Feexees"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+                id="openMentorBtn"
+              >
+                Написать @Feexees в Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Margin / Footer -->
+    <footer class="sheet-footer">
+      <span>Памятка партнёрки Dostavista 14+ • Код <strong class="mono" id="footerRefCode">7TFNENS</strong> • Наставник @Feexees</span>
+    </footer>
+  </div>
+
+  <!-- Web fallback sticky action bar (hidden inside Telegram when MainButton is active) -->
+  <div class="sticky-web-bar" id="stickyWebBar">
+    <div class="sticky-web-inner">
+      <div class="sticky-code-info">
+        <span class="sticky-label">Код:</span>
+        <strong class="mono sticky-code" id="stickyRefCode">7TFNENS</strong>
+      </div>
+      <div class="sticky-actions">
+        <button type="button" class="btn-primary btn-sm copy-trigger" data-copy-ref>
+          Копировать
+        </button>
+        <a
+          href="https://t.me/Feexees"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary btn-sm js-mentor-link"
+        >
+          @Feexees
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
